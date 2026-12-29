@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-l="ar" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <title>صالون عبده باشا | Salon Abdo Basha</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="حلاقة رجالي في الدقي، جنب مترو البحوث. كل يوم من 12:30 الضهر لـ 2 بعد نص الليل. Men's barbershop in Dokki, Giza. Foreigners welcome.">
@@ -30,7 +31,7 @@ body{margin:0;color-scheme:light;background:var(--pine);color:var(--ink);font:40
 h2,.big{font:400 clamp(44px,8.4vw,92px)/1.02 Rakkas,"Arial Black",serif;margin:0;text-wrap:balance}
 h3{font:400 clamp(32px,4.2vw,46px)/1.25 Rakkas,"Arial Black",serif;margin:0}
 p{margin:0;max-width:56ch}img,video,svg{display:block;max-width:100%}img{height:auto}a{color:inherit;text-underline-offset:.25em}
-.e,.btn.e{display:none}html[lang=en] .a,html[lang=en] .btn.a{display:none}html[lang=en] .e{display:revert}html[lang=en] .btn.e{display:inline-flex}
+.e,.btn.e{display:none}html[data-l=en] .a,html[data-l=en] .btn.a{display:none}html[data-l=en] .e{display:revert}html[data-l=en] .btn.e{display:inline-flex}
 .band{padding:clamp(64px,10vw,140px) var(--g)}.in{max-width:1240px;margin-inline:auto}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border:0;border-radius:6px;background:var(--fez);color:#fff;font:700 17px/1.3 Alexandria,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:#ad143b}.btn.k{background:var(--ink)}.btn.k:hover{background:#0b1226}
@@ -286,7 +287,7 @@ const val=n=>document.querySelector(`input[name=${n}]:checked`)?.value;
 const AND=x=>x.length<3?x.join(' and '):x.slice(0,-1).join(', ')+', and '+x.at(-1);
 function draft(){const c=CUTS[val('cut')]||CUTS.mid,x=[$('x-beard').checked&&['تحديد دقن','beard line-up'],$('x-color').checked&&['صبغة','hair color']].filter(Boolean);
   const a=[c,...x].map(v=>v[0]).join(' و'),e=[c[1],...x.map(v=>v[1])];$('msg').innerHTML=two(a,AND(e));
-  const t=root.lang==='ar'?`السلام عليكم، عايز ${a}.`:`Hello, I'd like ${AND(['a '+c[1].toLowerCase(),...x.map(v=>v[1]==='hair color'?v[1]:'a '+v[1])])}, please.`;
+  const t=root.dataset.l==='ar'?`السلام عليكم، عايز ${a}.`:`Hello, I'd like ${AND(['a '+c[1].toLowerCase(),...x.map(v=>v[1]==='hair color'?v[1]:'a '+v[1])])}, please.`;
   for(const w of document.querySelectorAll('.wa'))w.href='https://wa.me/201141114796?text='+encodeURIComponent(t)}
 $('form').addEventListener('input',draft);$('form').addEventListener('submit',e=>e.preventDefault());
 
@@ -294,10 +295,10 @@ function status(){const m=shift().min,o=m>=OPEN&&m<CLOSE;$('open').innerHTML=o?t
 status();setInterval(status,60000);
 
 /* ---------- language ---------- */
-function setLang(l){for(const i of document.querySelectorAll('[data-e]')){i.dataset.a??=i.alt;i.alt=l==='ar'?i.dataset.a:i.dataset.e}root.lang=l;root.dir=l==='ar'?'rtl':'ltr';draft();requestAnimationFrame(build)}
+function setLang(l){for(const i of document.querySelectorAll('[data-e]')){i.dataset.a??=i.alt;i.alt=l==='ar'?i.dataset.a:i.dataset.e}root.lang=root.dataset.l=l;root.dir=l==='ar'?'rtl':'ltr';draft();requestAnimationFrame(build)}
 $('toen').addEventListener('click',()=>{setLang('en');$('welcome').scrollIntoView()});
-$('door').addEventListener('click',()=>{if(root.lang==='ar')setLang('en')});
-$('lang').addEventListener('click',()=>setLang(root.lang==='ar'?'en':'ar'));
+$('door').addEventListener('click',()=>{if(root.dataset.l==='ar')setLang('en')});
+$('lang').addEventListener('click',()=>setLang(root.dataset.l==='ar'?'en':'ar'));
 
 /* ---------- fezzes ---------- */
 const FEZ=(p,i)=>`<svg viewBox="100 30 460 480"><defs><clipPath id="z${i}"><path d="M100 30h${460*p}v480H100z"/></clipPath></defs><g fill="#16203a33"><path d="M150 156C190 82 268 44 334 44C372 44 402 50 416 58C436 150 478 248 542 330C420 340 290 398 190 504C172 410 142 290 150 156Z"/></g><g clip-path="url(#z${i})">${document.querySelector('#sign g').outerHTML}</g></svg>`;
